@@ -9,6 +9,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from xgboost import XGBClassifier
 
 
 class Model:
@@ -64,6 +65,12 @@ def build_lightgbm(cfg: dict) -> Model:
     return Model("lightgbm", est)
 
 
+def build_xgboost(cfg: dict) -> Model:
+    p = cfg["models"]["xgboost"]
+    est = XGBClassifier(**p, random_state=cfg["seed"], n_jobs=-1)
+    return Model("xgboost", est)
+
+
 def build_isolation_forest(cfg: dict) -> Model:
     p = cfg["models"]["isolation_forest"]
     est = IsolationForest(**p, random_state=cfg["seed"], n_jobs=-1)
@@ -74,6 +81,7 @@ MODELS = {
     "rule_v14": build_rule_v14,
     "logreg": build_logreg,
     "lightgbm": build_lightgbm,
+    "xgboost": build_xgboost,
     "isolation_forest": build_isolation_forest,
 }
 

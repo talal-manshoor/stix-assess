@@ -38,6 +38,15 @@ models:
     subsample_freq: 1
     colsample_bytree: 0.8
     scale_pos_weight: 1.0     # 1 = no reweighting. Tested: 10 changes nothing, 100 lowers val PR-AUC 0.78 -> 0.73
+  xgboost:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 4              # depth-wise trees; 4 keeps it comparable to lightgbm's 15 leaves
+    min_child_weight: 1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_lambda: 5.0
+    tree_method: hist
   isolation_forest:
     n_estimators: 300
     max_samples: 256
