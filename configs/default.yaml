@@ -19,3 +19,22 @@ evaluation:
   alerts_per_day: 500     # how many alerts the analyst team can review per day
   review_cost: 5.0        # cost per alert: analyst time + friction for a blocked customer
   bootstrap_rounds: 1000
+
+
+models:
+  logreg:
+    C: 1.0
+    class_weight: balanced    # reweights the 0.2% fraud class instead of resampling
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 15
+    min_child_samples: 100    # >= 100 rows per leaf: stops leaves built on 1-2 frauds from blowing up
+    reg_lambda: 5.0
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    scale_pos_weight: 1.0     # 1 = no reweighting. Tested: 10 changes nothing, 100 lowers val PR-AUC 0.78 -> 0.73
+  isolation_forest:
+    n_estimators: 300
+    max_samples: 256
