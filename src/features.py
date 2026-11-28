@@ -17,4 +17,6 @@ def build_features(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, pd.Series
         X["is_zero_amount"] = (df["Amount"] == 0).astype("int8")
     if f.get("hour_of_day"):
         X["hour_of_day"] = ((df["Time"] // 3600) % 24).astype("int8")
+    drop = f.get("drop") or []
+    X = X.drop(columns=[c for c in drop if c in X.columns])
     return X, df[TARGET]

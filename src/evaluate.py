@@ -106,17 +106,36 @@ def recall_at_k(k: int):
     return _fn
 
 
-def evaluate(name: str, y, score, amount, time_seconds, cfg: dict, threshold: float) -> dict:
-    """One row of the model comparison table. `threshold` must come from the validation set."""
+# def evaluate(name: str, y, score, amount, time_seconds, cfg: dict, threshold: float) -> dict:
+#     """One row of the model comparison table. `threshold` must come from the validation set."""
+#     ev = cfg["evaluation"]
+#     y = np.asarray(y)
+#     score = np.asarray(score)
+#     budget = alert_budget(time_seconds, ev["alerts_per_day"])
+#     row = {"model": name, "alert_budget": budget}
+#     row.update(ranking_metrics(y, score))
+#     row["pr_auc_ci"] = bootstrap_ci(y, score, average_precision_score, ev["bootstrap_rounds"], cfg["seed"])
+#     row["recall_at_budget"] = recall_at_k(budget)(y, score)
+#     row["recall_at_budget_ci"] = bootstrap_ci(y, score, recall_at_k(budget), ev["bootstrap_rounds"], cfg["seed"])
+#     at_thr = metrics_at_threshold(y, score, amount, threshold, ev["review_cost"])
+#     row.update({f"thr_{k}": v for k, v in at_thr.items()})
+#     return row
+
+def evaluate(name: str, y, score, amount, time_seconds, cfg: dict, threshold: float, with_ci: bool = True) -> dict:
+    """One row of the model comparison table. `threshold` must come from the validation set.
+
+    with_ci=False skips the bootstrap (slow); rolling-origin runs use the spread across folds instead.
+    """
     ev = cfg["evaluation"]
     y = np.asarray(y)
     score = np.asarray(score)
     budget = alert_budget(time_seconds, ev["alerts_per_day"])
-    row = {"model": name, "alert_budget": budget}
+    row = {"model": name, "alert_budget": budget, "test_frauds": int(y.sum())}
     row.update(ranking_metrics(y, score))
-    row["pr_auc_ci"] = bootstrap_ci(y, score, average_precision_score, ev["bootstrap_rounds"], cfg["seed"])
     row["recall_at_budget"] = recall_at_k(budget)(y, score)
-    row["recall_at_budget_ci"] = bootstrap_ci(y, score, recall_at_k(budget), ev["bootstrap_rounds"], cfg["seed"])
+    if with_ci:
+        row["pr_auc_ci"] = bootstrap_ci(y, score, average_precision_score, ev["bootstrap_rounds"], cfg["seed"])
+        row["recall_at_budget_ci"] = bootstrap_ci(y, score, recall_at_k(budget), ev["bootstrap_rounds"], cfg["seed"])
     at_thr = metrics_at_threshold(y, score, amount, threshold, ev["review_cost"])
     row.update({f"thr_{k}": v for k, v in at_thr.items()})
     return row
