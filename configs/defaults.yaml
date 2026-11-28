@@ -1,0 +1,15 @@
+seed: 42
+
+data:
+  csv: dataset/creditcard.csv
+  drop_duplicates: true
+
+split:
+  method: time          # time | stratified
+  train_frac: 0.6
+  val_frac: 0.2         
+
+features:
+  log_amount: true
+  is_zero_amount: true
+  hour_of_day: false    
