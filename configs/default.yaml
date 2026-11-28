@@ -12,7 +12,8 @@ split:
 features:
   log_amount: true
   is_zero_amount: true
-  hour_of_day: false    
+  hour_of_day: false
+  drop: []              # feature names to remove, e.g. [V13, V15] for the ablation
 
 
 evaluation:
