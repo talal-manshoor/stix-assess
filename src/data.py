@@ -76,3 +76,28 @@ def make_splits(df: pd.DataFrame, cfg: dict) -> Splits:
     if s["method"] == "stratified":
         return stratified_split(df, s["train_frac"], s["val_frac"], cfg["seed"])
     raise ValueError(f"unknown split method: {s['method']}")
+
+
+
+
+def window_splits(df: pd.DataFrame, test_start_h: float, val_hours: float, test_hours: float) -> Splits:
+    """Expanding-window fold: train = everything before val, val = [cut - val_hours, cut), test = [cut, cut + test_hours)."""
+    hours = df["Time"] / 3600
+    val_start = test_start_h - val_hours
+    test_end = test_start_h + test_hours
+    return Splits(
+        train=df[hours < val_start],
+        val=df[(hours >= val_start) & (hours < test_start_h)],
+        test=df[(hours >= test_start_h) & (hours < test_end)],
+    )
+
+
+def rolling_splits(df: pd.DataFrame, cfg: dict) -> dict[str, Splits]:
+    """One Splits per cut point in cfg['rolling'], keyed like 'test@24h'."""
+    if cfg["data"]["drop_duplicates"]:
+        df = drop_duplicates(df)
+    r = cfg["rolling"]
+    return {
+        f"test@{h}h": window_splits(df, h, r["val_hours"], r["test_hours"])
+        for h in r["test_start_hours"]
+    }

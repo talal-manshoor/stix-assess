@@ -38,3 +38,10 @@ models:
   isolation_forest:
     n_estimators: 300
     max_samples: 256
+
+
+
+rolling:
+  test_start_hours: [24, 30, 36, 42]   # one fold per cut point
+  val_hours: 6                         # val = the 6h right before the cut
+  test_hours: 6                        # test = the 6h right after the cut

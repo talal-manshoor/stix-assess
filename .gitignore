@@ -3,3 +3,4 @@ dataset/
 reports/
 metadata-self/ 
 src/__pycache__/
+*.zip
