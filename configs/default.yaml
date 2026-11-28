@@ -1,0 +1,21 @@
+seed: 42
+
+data:
+  csv: dataset/creditcard.csv
+  drop_duplicates: true
+
+split:
+  method: time          # time | stratified
+  train_frac: 0.6
+  val_frac: 0.2         
+
+features:
+  log_amount: true
+  is_zero_amount: true
+  hour_of_day: false    
+
+
+evaluation:
+  alerts_per_day: 500     # how many alerts the analyst team can review per day
+  review_cost: 5.0        # cost per alert: analyst time + friction for a blocked customer
+  bootstrap_rounds: 1000

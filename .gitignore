@@ -2,3 +2,4 @@ a-venv/
 dataset/
 reports/
 metadata-self/ 
+src/__pycache__/
