@@ -20,6 +20,8 @@ evaluation:
   alerts_per_day: 500     # how many alerts the analyst team can review per day
   review_cost: 5.0        # cost per alert: analyst time + friction for a blocked customer
   bootstrap_rounds: 1000
+  block_minutes: 30        # block bootstrap: resample 30-min time blocks, keeps bursts together
+  seeds: [1, 2, 3, 4, 5]   # seeds for the multi-seed stability check
 
 
 models:
