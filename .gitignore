@@ -1,0 +1,8 @@
+﻿bench_lgbm.txt
+.venv/
+venv/
+__pycache__/
+.env
+*.log
+.ipynb_checkpoints/
+part-a/dataset/*.csv
