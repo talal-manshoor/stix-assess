@@ -1,0 +1,118 @@
+{
+  "run": "results/qwen/qwen.jsonl",
+  "gold_headline": {
+    "after_guards": {
+      "n": 56,
+      "category_accuracy": 0.7142857142857143,
+      "category_kappa": 0.6547206165703274,
+      "urgency_accuracy": 0.7857142857142857,
+      "urgency_under_triage": 0.07142857142857142,
+      "urgency_over_triage": 0.14285714285714285,
+      "high_urgency_recall": 0.8125,
+      "human_recall": 0.9615384615384616,
+      "human_precision": 0.5434782608695652,
+      "human_flagged_share": 0.8214285714285714
+    },
+    "before_guards": {
+      "n": 56,
+      "category_accuracy": 0.7142857142857143,
+      "category_kappa": 0.6547206165703274,
+      "urgency_accuracy": 0.7857142857142857,
+      "urgency_under_triage": 0.07142857142857142,
+      "urgency_over_triage": 0.14285714285714285,
+      "high_urgency_recall": 0.8125,
+      "human_recall": 0.8846153846153846,
+      "human_precision": 0.5348837209302325,
+      "human_flagged_share": 0.7678571428571429
+    }
+  },
+  "reference_scale_check": {
+    "n": 500,
+    "category_accuracy": 0.684,
+    "urgency_accuracy": 0.534,
+    "urgency_under_triage": 0.056,
+    "human_recall": 0.9375,
+    "human_precision": 0.5691056910569106
+  },
+  "reference_per_category": {
+    "account_access_or_management": {
+      "precision": 0.9354838709677419,
+      "recall": 0.42028985507246375,
+      "support": 69
+    },
+    "credit_report_dispute": {
+      "precision": 0.8145161290322581,
+      "recall": 0.8706896551724138,
+      "support": 116
+    },
+    "debt_collection_conduct": {
+      "precision": 0.6857142857142857,
+      "recall": 0.6,
+      "support": 40
+    },
+    "fees_and_charges": {
+      "precision": 0.5666666666666667,
+      "recall": 0.4358974358974359,
+      "support": 39
+    },
+    "fraud_or_unauthorized": {
+      "precision": 0.686046511627907,
+      "recall": 0.8805970149253731,
+      "support": 67
+    },
+    "loan_servicing_or_hardship": {
+      "precision": 0.8809523809523809,
+      "recall": 0.6491228070175439,
+      "support": 114
+    },
+    "other": {
+      "precision": 0.19642857142857142,
+      "recall": 0.5789473684210527,
+      "support": 19
+    },
+    "payment_or_transfer_issue": {
+      "precision": 0.5,
+      "recall": 0.75,
+      "support": 36
+    }
+  },
+  "reliability": {
+    "records": 500,
+    "first_try_valid_rate": 1.0,
+    "repair_retries": 0,
+    "fallback_records": 0,
+    "api_errors": 0,
+    "max_token_hits": 0,
+    "changed_by_guards_share": 0.066
+  },
+  "latency_tokens": {
+    "latency_s": {
+      "mean": 3.8891400000000003,
+      "p50": 3.8465,
+      "p95": 4.80745,
+      "max": 8.818
+    },
+    "tokens_in": {
+      "mean": 1118.36,
+      "p50": 1039.0,
+      "p95": 1556.8499999999992,
+      "max": 3562.0
+    },
+    "tokens_out": {
+      "mean": 272.816,
+      "p50": 272.0,
+      "p95": 342.0,
+      "max": 390.0
+    },
+    "system_prompt_tokens": 856.0,
+    "system_prompt_share_of_input": 0.7654064880718195
+  },
+  "throughput_projection": {
+    "wall_time_s": 556.954,
+    "complaints_per_hour": 3231.8647500511715,
+    "monthly_volume": 50000,
+    "input_tokens_month_M": 55.91799999999999,
+    "output_tokens_month_M": 13.640799999999999,
+    "gpu_hours_month": 15.470944444444443
+  }
+}

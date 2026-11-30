@@ -1,0 +1,108 @@
+categories:
+  fraud_or_unauthorized:
+    description: Identity theft, transactions or accounts the consumer did not authorise, scams, account takeover.
+    issues:
+      - Fraud or scam
+      - Unauthorized withdrawals or charges
+      - Unauthorized transactions or other transaction problem
+      - Credit monitoring or identity theft protection services
+      - Lost or stolen money order
+  credit_report_dispute:
+    description: Wrong or unrecognised information on a credit report, or a failed investigation of it.
+    issues:
+      - Incorrect information on your report
+      - Improper use of your report
+      - Problem with a company's investigation into an existing problem
+      - Unable to get your credit report or credit score
+  debt_collection_conduct:
+    description: Collection of a debt not owed, missing validation, threats, harassment, misleading statements.
+    issues:
+      - Attempts to collect debt not owed
+      - Written notification about debt
+      - Took or threatened to take negative or legal action
+      - False statements or representation
+      - Communication tactics
+      - Electronic communications
+  fees_and_charges:
+    description: Unexpected fees or interest, overdraft, wrong amount charged, unclear terms.
+    issues:
+      - Charged fees or interest you didn't expect
+      - Charged upfront or unexpected fees
+      - Fees or interest
+      - Unexpected or other fees
+      - Problem caused by your funds being low
+      - Problem with a lender or other company charging your account
+      - Confusing or missing disclosures
+  payment_or_transfer_issue:
+    description: A payment, purchase or transfer that failed, was delayed, misapplied or disputed.
+    issues:
+      - Trouble during payment process
+      - Problem when making payments
+      - Problem with a purchase or transfer
+      - Other transaction problem
+      - Problem with a purchase shown on your statement
+      - Money was not available when promised
+      - Money was taken from your bank account on the wrong day or for the wrong amount
+      - Problem adding money
+      - Can't stop withdrawals from your bank account
+      - Trouble accessing funds in your mobile or digital wallet
+  account_access_or_management:
+    description: Opening, closing, freezing or using an account or card; access and login problems.
+    issues:
+      - Managing an account
+      - Trouble using the card
+      - Trouble using your card
+      - Opening an account
+      - Closing an account
+      - Closing your account
+      - Problem getting a card or closing an account
+      - Managing, opening, or closing your mobile wallet account
+      - Getting a credit card
+      - Getting a line of credit
+  loan_servicing_or_hardship:
+    description: Servicing of a mortgage, student, vehicle or personal loan; repossession; inability to repay.
+    issues:
+      - Dealing with your lender or servicer
+      - Repossession
+      - Struggling to pay mortgage
+      - Managing the loan or lease
+      - Problems at the end of the loan or lease
+      - Struggling to repay your loan
+      - Struggling to pay your loan
+      - Closing on a mortgage
+      - Getting a loan or lease
+      - Getting the loan
+      - Problem with the payoff process at the end of the loan
+      - Struggling to pay your bill
+      - Applying for a mortgage or refinancing an existing mortgage
+      - Issues with repayment
+  other:
+    description: Customer service, marketing, add-on products, or anything that fits no category above.
+    issues: []
+fallback: other
+
+
+
+urgency:
+  high: Money is being lost or is inaccessible now (fraud, theft, frozen funds needed for essentials), or harm is imminent (foreclosure, repossession, eviction, legal action with a date), or a vulnerable consumer is being actively harmed.
+  medium: Real financial harm or error that is not time-critical (wrong fees, credit report errors, disputed debts, payment misapplied).
+  low: Service quality, information requests, marketing, or problems already resolved.
+
+requires_human:
+  hard_rules:
+    - category is fraud_or_unauthorized
+    - category is other
+    - urgency is high
+    - legal threat or attorney involvement
+    - hardship, health or self-harm language
+    - consumer tagged Older American or Servicemember and reports financial harm
+  soft_rules:
+    - the model is unsure between two categories
+    - the narrative is too short, garbled or contradictory to triage
+
+decision_rules:
+  - If the ask is to remove or block items on a credit report, use credit_report_dispute, even when identity theft is the cause. Use fraud_or_unauthorized when money was taken, transactions were unauthorised, or an account was taken over.
+  - If a debt collector is actively contacting or pursuing the consumer, use debt_collection_conduct.
+  - If the company froze an account on suspicion of fraud and the consumer is not the victim, use account_access_or_management.
+  - Statute citations and template dispute letters are classified by the actual ask; they are not a legal threat unless the consumer says they will sue, has a lawyer, or there is a court case.
+  - Words like "scam" or "illegal" used loosely about bad service do not make a complaint fraud.
