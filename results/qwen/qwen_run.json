@@ -1,0 +1,174 @@
+{
+  "run": {
+    "started_at": "2026-11-29T22:17:54+00:00",
+    "finished_at": "2026-11-29T22:26:13+00:00",
+    "this_session_complaints": 497,
+    "this_session_wall_s": 499.2,
+    "data": "data/complaints_500.csv",
+    "ids": null,
+    "out": "results\\qwen.jsonl"
+  },
+  "config": {
+    "llm": {
+      "base_url": "http://<vllm-host>:8000/v1",
+      "model": "qwen",
+      "api_key_env": "QWEN_API_KEY",
+      "timeout_s": 300,
+      "temperature": 0.0,
+      "max_tokens": 4096,
+      "thinking": false,
+      "use_json_schema": true,
+      "api_retries": 3
+    },
+    "triage": {
+      "max_words": 2000,
+      "max_attempts": 3
+    },
+    "decision_rules": true,
+    "prompt_hash": "c3a91aea6d2a",
+    "system_prompt_tokens": 856
+  },
+  "metrics": {
+    "complaints": 500,
+    "status": {
+      "ok": 500
+    },
+    "first_try_valid_rate": 1.0,
+    "repair_retry_rate": 0.0,
+    "fallback_rate": 0.0,
+    "attempts": {
+      "1": 500
+    },
+    "error_kinds": {},
+    "api_errors": {},
+    "hit_max_tokens": 0,
+    "truncated_inputs": 0,
+    "overridden_by_guards": 33,
+    "override_reasons": {
+      "category": 142,
+      "urgency": 116,
+      "signal": 85,
+      "tag": 81,
+      "requires_human_forced": 33
+    },
+    "latency_s": {
+      "wall_per_complaint": {
+        "mean": 3.89,
+        "p50": 3.846,
+        "p90": 4.66,
+        "p95": 4.807,
+        "p99": 5.344,
+        "max": 8.82,
+        "total": 1944.57
+      },
+      "llm_per_complaint": {
+        "mean": 3.89,
+        "p50": 3.846,
+        "p90": 4.659,
+        "p95": 4.807,
+        "p99": 5.344,
+        "max": 8.82,
+        "total": 1944.48
+      }
+    },
+    "tokens": {
+      "tokens_in": {
+        "mean": 1118.36,
+        "p50": 1039.0,
+        "p90": 1394.1,
+        "p95": 1556.85,
+        "p99": 2532.24,
+        "max": 3562.0,
+        "total": 559180.0
+      },
+      "tokens_out": {
+        "mean": 272.82,
+        "p50": 272.0,
+        "p90": 325.0,
+        "p95": 342.0,
+        "p99": 366.01,
+        "max": 390.0,
+        "total": 136408.0
+      },
+      "tokens_total": {
+        "mean": 1391.18,
+        "p50": 1309.5,
+        "p90": 1697.0,
+        "p95": 1853.75,
+        "p99": 2816.52,
+        "max": 3859.0,
+        "total": 695588.0
+      },
+      "system_prompt_tokens": {
+        "mean": 856.0,
+        "p50": 856.0,
+        "p90": 856.0,
+        "p95": 856.0,
+        "p99": 856.0,
+        "max": 856.0,
+        "total": 428000.0
+      },
+      "complaint_tokens": {
+        "mean": 245.36,
+        "p50": 166.0,
+        "p90": 521.1,
+        "p95": 683.85,
+        "p99": 1659.24,
+        "max": 2689.0,
+        "total": 122680.0
+      },
+      "chat_template_tokens": {
+        "mean": 17.0,
+        "p50": 17.0,
+        "p90": 17.0,
+        "p95": 17.0,
+        "p99": 17.0,
+        "max": 17.0,
+        "total": 8500.0
+      },
+      "repair_tokens_in": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "total": 0.0
+      },
+      "repair_tokens_out": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0,
+        "total": 0.0
+      }
+    },
+    "category_counts": {
+      "credit_report_dispute": 124,
+      "fraud_or_unauthorized": 86,
+      "loan_servicing_or_hardship": 84,
+      "other": 56,
+      "payment_or_transfer_issue": 54,
+      "debt_collection_conduct": 35,
+      "account_access_or_management": 31,
+      "fees_and_charges": 30
+    },
+    "urgency_counts": {
+      "medium": 339,
+      "high": 116,
+      "low": 45
+    },
+    "requires_human_rate": 0.738,
+    "output_tokens_per_s_first_attempt": {
+      "mean": 70.39,
+      "p50": 70.7,
+      "p90": 72.7,
+      "p95": 73.305,
+      "p99": 74.9,
+      "max": 91.8,
+      "total": 35194.7
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# environments and secrets
+b-venv/
+.venv/
+venv/
+.env
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# large raw data (reproducible with scripts/)
+data/complaints.csv
+data/complaints.csv.zip
+data/complaints_raw.csv
+data/*.zip
+
+# logs and temp
+logs/
+*.log
+results/**/eval/*.html

@@ -1,0 +1,16 @@
+# Qwen served by vLLM (OpenAI-compatible API), reached over the VPN.
+llm:
+  base_url_env: QWEN_BASE_URL          # set in .env, see .env.example
+  base_url: http://localhost:8000/v1   # fallback if the env var is not set
+  model: qwen                          # must match the id from GET /v1/models
+  api_key_env: QWEN_API_KEY            # vLLM ignores it unless started with --api-key
+  timeout_s: 300
+  temperature: 0.0
+  max_tokens: 4096                      # a triage record is ~150 tokens
+  thinking: false                      # Qwen3 reasoning mode; slower, more tokens
+  use_json_schema: true                # vLLM guided decoding: output must match the schema
+  api_retries: 3                       # retries for timeouts / connection / 5xx errors
+
+triage:
+  max_words: 2000                      # truncate longer narratives (p99 is ~1,200 words)
+  max_attempts: 3                      # 1 call + 2 repair retries for invalid output
