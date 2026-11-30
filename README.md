@@ -10,7 +10,7 @@ Three parts for PayGuard:
 
 Approach throughout: evaluate honestly (time-aware splits, confidence intervals, human-reviewed gold labels) and design for safety (guards, human in the loop).
 
-Video walkthrough (5 min): **[link]*(https://drive.google.com/file/d/1fSPFpMx7nvV2jpkdHtUqUbWDgsfIKYAe/view?usp=sharing)**
+Video walkthrough (5 min): **[Watch on G drive](https://drive.google.com/file/d/1fSPFpMx7nvV2jpkdHtUqUbWDgsfIKYAe/view?usp=sharing)**
 AI usage: [`AI_USAGE.md`](AI_USAGE.md)
 
 ---
